@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {parseCSV,validateBank,importBank,draw,grade,mean} from '../core.mjs';
+test('CSV quoted commas and CRLF',()=>assert.deepEqual(parseCSV('topic,prompt\r\nScience,"Explain, with examples"'),[['topic','prompt'],['Science','Explain, with examples']]));
+test('CSV escaped quotes and multiline fields',()=>assert.equal(parseCSV('prompt\n"A ""quote""\nand line"')[1][0],'A "quote"\nand line'));
+test('invalid quoting',()=>assert.throws(()=>parseCSV('"oops')));
+test('CSV import',()=>assert.equal(importBank('prompt,topic\nQuestion,Math','csv')[0].topic,'Math'));
+test('JSON import and defaults',()=>assert.equal(importBank('[{"prompt":"Question"}]','json')[0].topic,'General'));
+test('empty and invalid bank rejected',()=>{assert.throws(()=>validateBank([]));assert.throws(()=>validateBank([{prompt:' '}]));});
+test('draw unique and bounded',()=>{assert.equal(new Set(draw([1,2,3],3,()=>0)).size,3);assert.equal(draw([1,2],8,()=>0).length,2);});
+test('grade and invalid scores',()=>{assert.equal(grade([4,2,0,2]),50);assert.throws(()=>grade([5]));});
+test('history mean',()=>{assert.equal(mean([]),null);assert.equal(mean([{score:50},{score:100}]),75);});
