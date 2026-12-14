@@ -5,11 +5,11 @@ A lightweight, local-first web application for practicing oral examinations in a
 ## Features
 - Random question selection without repetitions, with topic filters.
 - Per-question countdown and manual self-assessment using four rubric criteria (0–4).
-- Custom question bank, CSV/JSON imports and JSON exports.
+- Editable custom question bank, duplicate detection, CSV/JSON imports and JSON exports.
 - Session history and average score stored in the browser.
 - Spanish and English interface, responsive layout, keyboard-accessible native controls.
 
-The score reflects the learner's own ratings, not an automated assessment of the answer. The countdown is advisory. Notes are temporary and are not saved. Browser storage can be cleared or unavailable; export your data if you need a backup.
+The score reflects the learner's own ratings, not an automated assessment of the answer. All four ratings must be selected explicitly. The countdown is advisory. Notes are temporary and are not saved. Browser storage can be cleared or unavailable; export your data if you need a backup.
 
 ## Getting started
 Use any static HTTP server (ES modules require HTTP rather than opening the HTML directly). From the repository root:
@@ -41,4 +41,4 @@ The core module handles validation, CSV parsing, randomized selection, scoring a
 Simulador educativo de exámenes orales, gratuito y sin servidor. Permite crear bancos de preguntas, importar CSV/JSON, sortear preguntas por tema, controlar el tiempo y registrar autoevaluaciones. El puntaje se basa en una rúbrica manual; no califica automáticamente la respuesta. Los datos quedan en el navegador. Para ejecutar, usa un servidor HTTP estático y abre http://localhost:8000. Cambia el idioma desde la interfaz.
 
 ## Project history and license
-This branch introduces a new, generic application. Earlier ACIPOL-specific versions remain in repository history and are **not** covered by the license of this new implementation. No earlier institutional question bank is included in this version. New code and generic examples are provided under MIT; see LICENSE. No institutional affiliation or endorsement is claimed.
+Version 1.0 introduces a new, generic application. Earlier ACIPOL-specific versions remain in repository history and are **not** covered by the license of this new implementation. No earlier institutional question bank is included in this version. Earlier commits remain accessible; historical content must not be reused without appropriate rights. New code and generic examples are provided under MIT; see LICENSE. No institutional affiliation or endorsement is claimed.
